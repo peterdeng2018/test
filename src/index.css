@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", "Source Han Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #0A2540;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #F7F9FC;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* 组件层 - 通用样式 */
+@layer components {
+  .card {
+    @apply bg-surface-card rounded-lg shadow-card border border-slate-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-tech text-white hover:bg-brand-deep shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-brand-tech border border-brand-tech/20 hover:bg-brand-mist hover:border-brand-tech/40;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-md border border-slate-200 bg-white text-sm text-brand-deep placeholder:text-slate-400 focus:outline-none focus:border-brand-tech focus:ring-2 focus:ring-brand-tech/10 transition-all;
+  }
+
+  .table-row-hover {
+    @apply transition-colors hover:bg-brand-mist/40;
+  }
+}
+
+/* 工具类 */
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #1E5AA8 0%, #00B8A9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(10, 37, 64, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 37, 64, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
